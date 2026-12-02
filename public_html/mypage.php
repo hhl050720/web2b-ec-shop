@@ -1,14 +1,15 @@
-
 <?php
 session_start();
 
-// ログインしていない場合はログイン画面へ戻す
+// ガード：ログインしていなければ、ログイン画面へ戻す
 if (!isset($_SESSION['user_id'])) {
+    $_SESSION['login_error'] = '続けるにはログインが必要です';
     header('Location: login.php');
     exit;
 }
 
 $userName = $_SESSION['user_name'] ?? 'ユーザー';
+$userRole = $_SESSION['user_role'] ?? 'member';
 ?>
 
 <!DOCTYPE html>
@@ -24,6 +25,12 @@ $userName = $_SESSION['user_name'] ?? 'ユーザー';
         <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?> さん、
         ログインしました。
     </p>
+
+    <p>会員種別：<?= $userRole === 'admin' ? '管理者' : '一般会員' ?></p>
+
+    <?php if ($userRole === 'admin'): ?>
+        <p><a href="admin/item-list.php">商品管理へ</a></p>
+    <?php endif; ?>
 
     <p>ログインに成功しました。</p>
 
