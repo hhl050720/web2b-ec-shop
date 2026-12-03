@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -34,5 +33,7 @@ unset($_SESSION['login_error']);
 
         <button type="submit">ログイン</button>
     </form>
+
+    <p><a href="register.php">会員登録はこちら</a></p>
 </body>
 </html>
