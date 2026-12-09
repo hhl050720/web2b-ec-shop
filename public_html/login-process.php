@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -50,8 +49,8 @@ try {
         exit;
     }
 
-    // パスワードを確認（授業用の平文パスワード）
-    if ($password !== $user['password']) {
+    // パスワードを確認（password_verify でハッシュ照合）
+    if (!password_verify($password, $user['password'])) {
         $failedCount = (int)$user['failed_count'] + 1;
 
         // 5回失敗したら5分間ロック
