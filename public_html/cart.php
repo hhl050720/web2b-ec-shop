@@ -62,6 +62,7 @@ foreach ($cartItems as $row) {
             <?php endforeach; ?>
         </table>
         <p>合計: <?= number_format($total) ?>円</p>
+        <p><a href="checkout.php">購入確認へ進む</a></p>
     <?php endif; ?>
     <p><a href="items.php">商品一覧へ戻る</a></p>
 </body>
